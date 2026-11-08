@@ -1,0 +1,51 @@
+name: Publication
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Installer l'environnement
+        run: uv sync --locked
+      - name: Ingestion (dlt)
+        run: uv run python pipelines/ingest.py
+      - name: Modèles et tests (dbt)
+        run: uv run dbt build --project-dir transform --profiles-dir transform
+      - name: Documentation des données (dbt docs)
+        run: uv run dbt docs generate --static --project-dir transform --profiles-dir transform
+      - name: Rapport (Quarto)
+        run: uv run quarto render report
+      - name: Assembler le site
+        run: |
+          mkdir -p _site/dbt
+          cp transform/target/static_index.html _site/dbt/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

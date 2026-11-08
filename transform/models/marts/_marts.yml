@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: fct_monthly_amount
+    description: "Montant total et nombre d'événements par mois et par catégorie."
+    columns:
+      - name: month_start
+        description: "Premier jour du mois."
+        data_tests:
+          - not_null
+      - name: category
+        description: "Catégorie de produit."
+        data_tests:
+          - not_null
+      - name: events
+        description: "Nombre d'événements."
+      - name: amount_eur
+        description: "Montant total en euros."

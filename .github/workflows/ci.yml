@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Installer l'environnement
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check .
+      - name: Tests Python
+        run: uv run pytest
+      - name: Ingestion (dlt)
+        run: uv run python pipelines/ingest.py
+      - name: Modèles et tests de qualité (dbt)
+        run: uv run dbt build --project-dir transform --profiles-dir transform

@@ -1,0 +1,14 @@
+name: data_project
+version: "1.0.0"
+config-version: 2
+profile: data_project
+
+flags:
+  send_anonymous_usage_stats: false
+
+models:
+  data_project:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

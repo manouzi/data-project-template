@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_events
+    description: "Un événement de vente par ligne, typé et nettoyé."
+    columns:
+      - name: event_id
+        description: "Identifiant unique de l'événement."
+        data_tests:
+          - unique
+          - not_null
+      - name: event_date
+        description: "Date de l'événement."
+        data_tests:
+          - not_null
+      - name: category
+        description: "Catégorie de produit."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["produit_a", "produit_b", "produit_c"]
+      - name: channel
+        description: "Canal de vente."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["web", "magasin", "mobile"]
+      - name: amount_eur
+        description: "Montant en euros."
+        data_tests:
+          - not_null

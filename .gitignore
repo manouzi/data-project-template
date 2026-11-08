@@ -1,0 +1,36 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Données générées
+data/*.duckdb
+data/*.duckdb.wal
+data/raw/
+
+# dbt
+transform/target/
+transform/logs/
+transform/dbt_packages/
+transform/.user.yml
+logs/
+
+# dlt
+.dlt/secrets.toml
+
+# Quarto
+_site/
+report/.quarto/
+report/*_files/
+.quarto/
+
+# Notebooks
+.ipynb_checkpoints/
+__marimo__/
+
+# Système et secrets
+.DS_Store
+Thumbs.db
+.env

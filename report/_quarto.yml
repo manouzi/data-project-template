@@ -1,0 +1,17 @@
+project:
+  type: website
+  output-dir: ../_site
+
+website:
+  title: "Modèle de projet data"
+  navbar:
+    left:
+      - text: "Rapport"
+        href: index.qmd
+      - text: "Documentation des données"
+        href: dbt/index.html
+
+format:
+  html:
+    theme: cosmo
+    toc: true

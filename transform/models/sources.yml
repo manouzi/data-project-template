@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Données brutes chargées par dlt (pipelines/ingest.py)."
+    schema: raw
+    tables:
+      - name: sample_events
+        description: "Événements de vente d'exemple (données fictives)."

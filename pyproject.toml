@@ -1,0 +1,35 @@
+[project]
+name = "data-project-template"
+version = "0.1.0"
+description = "Modèle de projet data : dlt, DuckDB, dbt et Quarto, publié sur GitHub Pages."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "dbt-core>=1.10,<2",
+    "dbt-duckdb>=1.9",
+    "dlt[duckdb]>=1.20",
+    "duckdb>=1.4",
+    "pandas>=2.2",
+    "plotly>=6.0",
+    "polars>=1.30",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6.29",
+    "marimo>=0.15",
+    "nbclient>=0.10",
+    "nbformat>=5.10",
+    "pytest>=8.3",
+    "ruff>=0.12",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

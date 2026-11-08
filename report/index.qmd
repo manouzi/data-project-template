@@ -1,0 +1,48 @@
+---
+title: "Rapport d'exemple"
+subtitle: "Généré automatiquement à partir des données transformées par dbt"
+jupyter: python3
+execute:
+  echo: false
+---
+
+::: {.callout-note}
+Ce rapport utilise les **données fictives** fournies avec le modèle.
+Dans un vrai projet, il répond aux questions posées dans le cadrage (`docs/01_cadrage.md`).
+:::
+
+```{python}
+import duckdb
+import plotly.express as px
+
+con = duckdb.connect("../data/warehouse.duckdb", read_only=True)
+mensuel = con.sql(
+    "select month_start, category, events, cast(amount_eur as double) as amount_eur "
+    "from fct_monthly_amount order by month_start, category"
+).df()
+con.close()
+```
+
+## Chiffres clés
+
+```{python}
+#| output: asis
+total = mensuel["amount_eur"].sum()
+evenements = int(mensuel["events"].sum())
+print(f"- **Montant total** : {total:,.0f} €".replace(",", " "))
+print(f"- **Nombre d'événements** : {evenements}")
+```
+
+## Évolution mensuelle par catégorie
+
+```{python}
+fig = px.line(
+    mensuel,
+    x="month_start",
+    y="amount_eur",
+    color="category",
+    markers=True,
+    labels={"month_start": "Mois", "amount_eur": "Montant (€)", "category": "Catégorie"},
+)
+fig.show()
+```
