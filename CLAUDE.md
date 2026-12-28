@@ -1,7 +1,8 @@
 # Instructions pour Claude Code
 
 Projet créé à partir du modèle `manouzi/data-project-template`.
-Réponds en français. Hamza tranche les décisions fonctionnelles ; tu gères la technique.
+Réponds en français. Hamza décide et relit : propose tes choix techniques, explique-les simplement, et attends son accord
+avant d'appliquer les plus importants.
 
 ## Ordre de travail
 1. **Cadrage d'abord** : compléter `docs/01_cadrage.md` avec Hamza (problème, utilisateurs, questions métier,
